@@ -28,7 +28,16 @@ jobs:
         run: composer install --no-dev --prefer-dist --optimize-autoloader --no-scripts
 
       - name: Package project
-        run: tar --exclude=.git --exclude=.github --exclude=.env -czf bagisto-build.tar.gz .
+        run: |
+          tar \
+            --exclude=.git \
+            --exclude=.github \
+            --exclude=.env \
+            --exclude=bagisto-build.tar.gz \
+            --exclude=storage/logs \
+            --exclude=bootstrap/cache/*.php \
+            -czf /tmp/bagisto-build.tar.gz .
+          mv /tmp/bagisto-build.tar.gz ./bagisto-build.tar.gz
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
